@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\CalendarController;
 use App\Http\Controllers\Api\CobranzaCuotaController;
 use App\Http\Controllers\Api\ContratanteController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\BusinessDashboardController;
 use App\Http\Controllers\Api\InvitationAcceptController;
 use App\Http\Controllers\Api\InvitationController;
 use App\Http\Controllers\Api\PermissionCatalogController;
@@ -82,6 +83,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
         Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
         Route::get('/dashboard/totales', [DashboardController::class, 'totales']);
+        Route::get('/dashboard/negocio', [BusinessDashboardController::class, 'index']);
         Route::get('/dashboard/metas-comerciales', [\App\Http\Controllers\Api\MetaComercialController::class, 'index']);
         Route::post('/dashboard/metas-comerciales', [\App\Http\Controllers\Api\MetaComercialController::class, 'store']);
         Route::put('/dashboard/metas-comerciales/{id}', [\App\Http\Controllers\Api\MetaComercialController::class, 'update'])->whereNumber('id');

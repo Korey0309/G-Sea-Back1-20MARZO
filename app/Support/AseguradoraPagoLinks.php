@@ -21,6 +21,7 @@ class AseguradoraPagoLinks
         'INBURSA' => 'inbursa',
         'SEGUROS MONTERREY' => 'monterrey',
         'MONTERREY' => 'monterrey',
+        'NEW YORK LIFE' => 'monterrey',
     ];
 
     /** @var array<string, string> */
@@ -40,8 +41,27 @@ class AseguradoraPagoLinks
     public static function slugFor(?string $nombreAseguradora): string
     {
         $key = self::normalize($nombreAseguradora);
+        if ($key === '') {
+            return 'general';
+        }
 
-        return self::SLUGS[$key] ?? 'general';
+        if (isset(self::SLUGS[$key])) {
+            return self::SLUGS[$key];
+        }
+
+        // Match por contención, clave más larga primero ("SEGUROS MONTERREY" antes que "MONTERREY").
+        // Así "HDI Seguros" / "AXA Seguros México" resuelven al portal correcto.
+        $candidates = self::SLUGS;
+        uksort($candidates, static fn (string $a, string $b): int => mb_strlen($b, 'UTF-8') <=> mb_strlen($a, 'UTF-8'));
+
+        foreach ($candidates as $needle => $slug) {
+            if ($needle !== '' && str_contains($key, $needle)) {
+                return $slug;
+            }
+        }
+
+        // BX+, Ve por Más y demás sin portal propio → general
+        return 'general';
     }
 
     public static function urlForSlug(?string $slug): string

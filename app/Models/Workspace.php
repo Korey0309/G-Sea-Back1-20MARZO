@@ -27,6 +27,11 @@ class Workspace extends Model
         return $this->hasOne(WorkspaceSubscription::class);
     }
 
+    public function subscriptionPayments(): HasMany
+    {
+        return $this->hasMany(SubscriptionPayment::class);
+    }
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'owner_id');

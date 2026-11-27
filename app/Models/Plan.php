@@ -34,4 +34,9 @@ class Plan extends Model
     {
         return $this->hasMany(Workspace::class);
     }
+
+    public function subscriptionPayments()
+    {
+        return $this->hasMany(SubscriptionPayment::class);
+    }
 }
