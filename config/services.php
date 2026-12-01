@@ -52,4 +52,11 @@ return [
         'timeout' => (int) env('GEMINI_TIMEOUT', 90),
     ],
 
+ 'balamcore' => [
+    'base_url' => env('BALAMCORE_API_URL'),
+    'api_key' => env('BALAMCORE_API_KEY'),
+    'timeout' => (int) env('BALAMCORE_TIMEOUT', 60),
+    'workspace_id' => (int) env('BALAMCORE_WORKSPACE_ID', 0),
+],    
+
 ];

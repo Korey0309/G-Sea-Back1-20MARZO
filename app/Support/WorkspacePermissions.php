@@ -34,6 +34,9 @@ final class WorkspacePermissions
 
     public const POLIZAS_MANAGE = 'polizas.manage';
 
+    // --- Integración BalamCore ---
+    public const BALAMCORE_VIEW = 'balamcore.view';
+
     public const COBRANZA_VIEW = 'cobranza.view';
 
     public const COBRANZA_MANAGE = 'cobranza.manage';
@@ -65,6 +68,7 @@ final class WorkspacePermissions
             self::AGENTES_MANAGE => ['group' => 'agentes', 'description' => 'Gestionar agentes de la promotoría'],
             self::POLIZAS_VIEW => ['group' => 'polizas', 'description' => 'Ver pólizas'],
             self::POLIZAS_MANAGE => ['group' => 'polizas', 'description' => 'Crear y editar pólizas'],
+            self::BALAMCORE_VIEW => ['group' => 'balamcore','description' => 'Consultar pólizas de BalamCore'],
             self::COBRANZA_VIEW => ['group' => 'cobranza', 'description' => 'Ver cobranza'],
             self::COBRANZA_MANAGE => ['group' => 'cobranza', 'description' => 'Gestionar cobranza'],
             self::TRAMITES_VIEW => ['group' => 'tramites', 'description' => 'Ver trámites'],

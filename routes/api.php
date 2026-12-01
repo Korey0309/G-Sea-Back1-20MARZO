@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AgentePromotoriaController;
 use App\Http\Controllers\Api\AseguradoraController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BillingController;
+use App\Http\Controllers\Api\BalamCoreController;
 use App\Http\Controllers\Api\CapacitacionController;
 use App\Http\Controllers\Api\StripeWebhookController;
 use App\Http\Controllers\Api\CalendarController;
@@ -134,6 +135,11 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::apiResource('poliza_vehiculos', PolizaVehiculoController::class)
             ->parameters(['poliza_vehiculos' => 'poliza_vehiculo']);
         Route::apiResource('poliza_documentos', PolizaDocumentoController::class);
+
+        // Integración externa BalamCore
+        Route::get('/balamcore/polizas', [BalamCoreController::class, 'index'])
+            ->middleware('permission:balamcore.view')
+            ->name('balamcore.polizas.index');
 
         Route::get('calendar/events', [CalendarController::class, 'events']);
         Route::post('calendar/events', [CalendarController::class, 'store']);
