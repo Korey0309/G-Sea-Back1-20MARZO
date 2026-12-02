@@ -65,12 +65,14 @@ class YCloudWhatsAppService
         }
 
         if (filled($urlButtonSuffix)) {
+            // index debe ser int (docs YCloud). Si va como "0" string, Meta puede
+            // ignorar el parámetro y usar el ejemplo de la plantilla (casi siempre "general" → inv.mx).
             $components[] = [
                 'type' => 'button',
                 'sub_type' => 'url',
-                'index' => '0',
+                'index' => 0,
                 'parameters' => [
-                    ['type' => 'text', 'text' => $urlButtonSuffix],
+                    ['type' => 'text', 'text' => (string) $urlButtonSuffix],
                 ],
             ];
         }
@@ -89,6 +91,14 @@ class YCloudWhatsAppService
 
         if ($components !== []) {
             $payload['template']['components'] = $components;
+        }
+
+        if (filled($urlButtonSuffix)) {
+            Log::info('YCloud template URL button', [
+                'template' => $templateName,
+                'suffix' => $urlButtonSuffix,
+                'to' => $payload['to'] ?? null,
+            ]);
         }
 
         return $this->postMessage($payload);

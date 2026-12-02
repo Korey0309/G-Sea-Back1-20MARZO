@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'verified' => EnsureEmailIsVerified::class,
             'workspace.not_locked' => \App\Http\Middleware\EnsureWorkspaceNotLocked::class,
             'permission' => \App\Http\Middleware\EnsureWorkspacePermission::class,
+            'api.key' => \App\Http\Middleware\AuthenticateIntegrationApiKey::class,
         ]);
 
         /*

@@ -34,6 +34,7 @@ class WhatsappNotificationSender
                 'twilio_sid' => $result['sid'],
                 'enviado_en' => now(),
                 'error_detalle' => null,
+                'pago_slug' => $notification->pago_slug,
             ]);
 
             return true;
@@ -41,12 +42,14 @@ class WhatsappNotificationSender
             Log::error('WhatsApp send failed', [
                 'notification_id' => $notification->id,
                 'provider' => $this->whatsapp->provider(),
+                'pago_slug' => $notification->pago_slug,
                 'error' => $e->getMessage(),
             ]);
 
             $notification->update([
                 'estatus' => WhatsappNotification::ESTATUS_FALLIDO,
                 'error_detalle' => $e->getMessage(),
+                'pago_slug' => $notification->pago_slug,
             ]);
 
             return false;

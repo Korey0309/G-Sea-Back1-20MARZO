@@ -62,7 +62,8 @@ return [
          * Debe coincidir el orden de variables con WhatsAppGateway::templateParams.
          */
         'templates' => [
-            'alta' => env('YCLOUD_TEMPLATE_ALTA', 'g_pruebas'),
+            // Preferir gsea_alta_pago (BODY + botón URL). g_pruebas histórico NO trae botón.
+            'alta' => env('YCLOUD_TEMPLATE_ALTA', 'gsea_alta_pago'),
             'recordatorio' => env('YCLOUD_TEMPLATE_RECORDATORIO', 'gsea_recordatorio_pago'),
             'dia_pago' => env('YCLOUD_TEMPLATE_DIA_PAGO', 'gsea_dia_pago'),
             /** Plantilla de vencimiento: {{1}}nombre {{2}}póliza {{3}}aseguradora {{4}}fecha {{5}}días */
@@ -71,11 +72,12 @@ return [
         ],
         /**
          * Plantillas con botón URL dinámico "Pagar mi póliza".
-         * Solo g_pruebas (pago). g_pruebas2 (vigencia) NO va aquí.
+         * gsea_alta_pago: https://gsea.company/pagar/{{1}}
+         * g_pruebas2 (vigencia) NO va aquí.
          */
         'pay_button_templates' => array_values(array_filter(array_map(
             'trim',
-            explode(',', (string) env('YCLOUD_PAY_BUTTON_TEMPLATES', 'g_pruebas'))
+            explode(',', (string) env('YCLOUD_PAY_BUTTON_TEMPLATES', 'gsea_alta_pago'))
         ))),
     ],
 

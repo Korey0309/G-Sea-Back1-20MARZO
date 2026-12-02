@@ -42,6 +42,7 @@ class WhatsappNotification extends Model
         'cobranza_cuota_id',
         'tipo',
         'telefono',
+        'pago_slug',
         'mensaje',
         'estatus',
         'twilio_sid',

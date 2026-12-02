@@ -42,13 +42,18 @@ class WhatsAppGateway
 
         if ($template) {
             $params = $this->templateParams($notification);
+            $pagoSlug = $this->payButtonSuffix($notification, $template);
+
+            if ($pagoSlug !== null) {
+                $notification->pago_slug = $pagoSlug;
+            }
 
             return $this->ycloud->sendTemplate(
                 $notification->telefono,
                 $template,
                 $params,
                 null,
-                $this->payButtonSuffix($notification, $template)
+                $pagoSlug
             );
         }
 
@@ -101,8 +106,11 @@ class WhatsAppGateway
     }
 
     /**
-     * Sufijo del botón "Pagar mi póliza". Solo g_pruebas (pago).
+     * Sufijo del botón "Pagar mi póliza". Solo plantillas de pago (alta).
      * g_pruebas2 / vigencia_* no llevan botón.
+     *
+     * Si no se envía el parámetro del botón, Meta usa el ejemplo de la plantilla
+     * (casi siempre "general") → por eso siempre incluimos el template de alta.
      */
     private function payButtonSuffix(WhatsappNotification $notification, string $template): ?string
     {
@@ -114,6 +122,12 @@ class WhatsAppGateway
         if (! is_array($withButton)) {
             $withButton = [];
         }
+
+        $altaTemplate = config('whatsapp.ycloud.templates.alta');
+        if (filled($altaTemplate) && ! in_array($altaTemplate, $withButton, true)) {
+            $withButton[] = $altaTemplate;
+        }
+
         if (! in_array($template, $withButton, true)) {
             return null;
         }

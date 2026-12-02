@@ -5,6 +5,9 @@ namespace App\Support;
 /**
  * Sufijo del botón "Pagar mi póliza" (plantilla g_pruebas) → portal de la aseguradora.
  * WhatsApp abre https://gsea.company/pagar/{slug}.
+ *
+ * Catálogo local actual: AFIRME, ATLAS, AXA, BANORTE, BX+, CHUBB, GNP, Gore K,
+ * HDI, INBURSA, INSIGNIA, MAPFRE, METLIFE, QUALITAS, SEGUROS MONTERREY, ZURICH.
  */
 class AseguradoraPagoLinks
 {
@@ -22,6 +25,11 @@ class AseguradoraPagoLinks
         'SEGUROS MONTERREY' => 'monterrey',
         'MONTERREY' => 'monterrey',
         'NEW YORK LIFE' => 'monterrey',
+        'ZURICH' => 'zurich',
+        'METLIFE' => 'metlife',
+        'AFIRME' => 'afirme',
+        'ATLAS' => 'atlas',
+        'BANORTE' => 'banorte',
     ];
 
     /** @var array<string, string> */
@@ -35,6 +43,11 @@ class AseguradoraPagoLinks
         'allianz' => 'https://www.allianz.com.mx/servicios/tramites/pago-en-linea.html',
         'inbursa' => 'https://asesores.inbursa.com/PortalAsesores/toEnvia.do?Acceso=1',
         'monterrey' => 'https://inv.mx/pagar',
+        'zurich' => 'https://www.zurich.com.mx/es-mx/servicios/pago-en-linea',
+        'metlife' => 'https://www.metlife.com.mx/servicios/pagos/',
+        'afirme' => 'https://www.afirmeseguros.com/',
+        'atlas' => 'https://www.segurosatlas.com.mx/',
+        'banorte' => 'https://www.banorte.com/',
         'general' => 'https://inv.mx/pagar',
     ];
 
@@ -49,8 +62,7 @@ class AseguradoraPagoLinks
             return self::SLUGS[$key];
         }
 
-        // Match por contención, clave más larga primero ("SEGUROS MONTERREY" antes que "MONTERREY").
-        // Así "HDI Seguros" / "AXA Seguros México" resuelven al portal correcto.
+        // Match por contención, clave más larga primero.
         $candidates = self::SLUGS;
         uksort($candidates, static fn (string $a, string $b): int => mb_strlen($b, 'UTF-8') <=> mb_strlen($a, 'UTF-8'));
 
@@ -60,7 +72,7 @@ class AseguradoraPagoLinks
             }
         }
 
-        // BX+, Ve por Más y demás sin portal propio → general
+        // BX+, Gore K, Insignia y demás sin portal propio → general
         return 'general';
     }
 
@@ -71,6 +83,12 @@ class AseguradoraPagoLinks
         return self::URLS[$slug] ?? self::URLS['general'];
     }
 
+    /** @return array<string, string> */
+    public static function catalogUrls(): array
+    {
+        return self::URLS;
+    }
+
     private static function normalize(?string $nombre): string
     {
         $nombre = trim((string) $nombre);
@@ -78,8 +96,11 @@ class AseguradoraPagoLinks
         $nombre = strtr($nombre, [
             'Á' => 'A', 'É' => 'E', 'Í' => 'I', 'Ó' => 'O', 'Ú' => 'U', 'Ü' => 'U', 'Ñ' => 'N',
         ]);
+        // Quitar ruido de razón social: "HDI SEGUROS S.A. DE C.V." → "HDI"
+        $nombre = preg_replace('/[^A-Z0-9+\s]/', ' ', $nombre) ?? $nombre;
+        $nombre = preg_replace('/\b(COMPANIA|COMPAÑIA|SEGUROS|SEGURO|SA|S A|DE|CV|C V|MEXICO|MEXICANA)\b/u', ' ', $nombre) ?? $nombre;
         $nombre = preg_replace('/\s+/', ' ', $nombre) ?? $nombre;
 
-        return $nombre;
+        return trim($nombre);
     }
 }

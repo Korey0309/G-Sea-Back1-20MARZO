@@ -15,13 +15,18 @@ class AseguradoraPagoLinksTest extends TestCase
         $this->assertSame('axa', AseguradoraPagoLinks::slugFor('AXA Seguros'));
         $this->assertSame('qualitas', AseguradoraPagoLinks::slugFor('Qualitas Compañía de Seguros'));
         $this->assertSame('gnp', AseguradoraPagoLinks::slugFor('GNP'));
+        $this->assertSame('chubb', AseguradoraPagoLinks::slugFor('CHUBB'));
         $this->assertSame('monterrey', AseguradoraPagoLinks::slugFor('Seguros Monterrey New York Life'));
+        $this->assertSame('zurich', AseguradoraPagoLinks::slugFor('ZURICH'));
+        $this->assertSame('metlife', AseguradoraPagoLinks::slugFor('METLIFE'));
     }
 
     public function test_unmapped_insurers_fall_back_to_general(): void
     {
         $this->assertSame('general', AseguradoraPagoLinks::slugFor('BX+'));
         $this->assertSame('general', AseguradoraPagoLinks::slugFor('Ve por Más'));
+        $this->assertSame('general', AseguradoraPagoLinks::slugFor('Gore K'));
+        $this->assertSame('general', AseguradoraPagoLinks::slugFor('INSIGNIA'));
         $this->assertSame('general', AseguradoraPagoLinks::slugFor(null));
         $this->assertSame('general', AseguradoraPagoLinks::slugFor(''));
     }

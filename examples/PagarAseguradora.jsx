@@ -1,13 +1,7 @@
 /**
  * Copia a: src/components/PagarAseguradora.jsx
- * Y en App.jsx agrega:
- *
- *   import PagarAseguradora from './components/PagarAseguradora';
- *   <Route path="/pagar/:slug" element={<PagarAseguradora />} />
- *
- * (ruta pública, sin ProtectedRoute)
  */
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 const URLS = {
@@ -20,20 +14,33 @@ const URLS = {
   allianz: 'https://www.allianz.com.mx/servicios/tramites/pago-en-linea.html',
   inbursa: 'https://asesores.inbursa.com/PortalAsesores/toEnvia.do?Acceso=1',
   monterrey: 'https://inv.mx/pagar',
+  zurich: 'https://www.zurich.com.mx/es-mx/servicios/pago-en-linea',
+  metlife: 'https://www.metlife.com.mx/servicios/pagos/',
+  afirme: 'https://www.afirmeseguros.com/',
+  atlas: 'https://www.segurosatlas.com.mx/',
+  banorte: 'https://www.banorte.com/',
   general: 'https://inv.mx/pagar',
 };
 
 export default function PagarAseguradora() {
   const { slug } = useParams();
+  const key = useMemo(
+    () => String(slug || 'general').toLowerCase().replace(/[^a-z0-9_-]/g, ''),
+    [slug]
+  );
+  const target = URLS[key] || URLS.general;
 
   useEffect(() => {
-    const key = String(slug || 'general').toLowerCase();
-    window.location.replace(URLS[key] || URLS.general);
-  }, [slug]);
+    window.location.href = target;
+  }, [target]);
 
   return (
-    <p style={{ fontFamily: 'sans-serif', padding: 24 }}>
-      Redirigiendo al portal de pago…
-    </p>
+    <div style={{ fontFamily: 'sans-serif', padding: 24, maxWidth: 420 }}>
+      <p style={{ marginTop: 0 }}>Redirigiendo al portal de pago…</p>
+      <p style={{ fontSize: 14, color: '#475569' }}>Si no abre solo, toca el enlace:</p>
+      <a href={target} rel="noreferrer" style={{ wordBreak: 'break-all', fontSize: 15 }}>
+        {target}
+      </a>
+    </div>
   );
 }

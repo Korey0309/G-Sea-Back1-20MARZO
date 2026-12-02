@@ -12,8 +12,11 @@ Guía rápida para producción. El código ya soporta **YCloud** (default) y Twi
 ### Plantillas en Meta (vía YCloud → Message Templates)
 Crea 3 plantillas **Utility** en español (`es_MX`). Los nombres deben coincidir con el `.env`:
 
-#### A) `g_pruebas` (alta de póliza)
-Texto sugerido (debe tener exactamente 5 variables en este orden):
+#### A) `gsea_alta_pago` (alta de póliza) — **usar esta**
+> Nota: la plantilla vieja `g_pruebas` solo tiene BODY (sin botón). Por eso WhatsApp
+> siempre abría el link de ejemplo / general (`inv.mx`) aunque G-SEA mandara `gnp`/`qualitas`.
+
+Texto (5 variables en este orden):
 
 ```text
 ¡Hola, {{1}}!
@@ -24,9 +27,14 @@ Te enviaremos avisos antes de cada fecha de pago.
 
 Variables del cuerpo: `{{1}}=nombre`, `{{2}}=empresa`, `{{3}}=numero_poliza`, `{{4}}=fecha`, `{{5}}=monto`.
 
-Botón URL (solo pago / `g_pruebas`): texto `Pagar mi póliza`, URL `https://gsea.company/pagar/{{1}}`.
-G-SEA manda el sufijo (`qualitas`, `axa`, …). El front en `/pagar/:slug` redirige al portal.
+Botón URL obligatorio: texto `Pagar mi póliza`, URL `https://gsea.company/pagar/{{1}}`.
+G-SEA manda el sufijo (`qualitas`, `gnp`, `hdi`, …). `/pagar/{slug}` redirige al portal.
 `g_pruebas2` (vencimiento) **no** lleva botón.
+
+```env
+YCLOUD_TEMPLATE_ALTA=gsea_alta_pago
+YCLOUD_PAY_BUTTON_TEMPLATES=gsea_alta_pago
+```
 
 #### B) `gsea_recordatorio_pago` (7 / 3 / 1 días antes)
 ```text
@@ -74,7 +82,8 @@ WHATSAPP_TIMEZONE=America/Mexico_City
 YCLOUD_API_KEY=tu_api_key
 YCLOUD_FROM=+521XXXXXXXXXX
 YCLOUD_TEMPLATE_LANG=es_MX
-YCLOUD_TEMPLATE_ALTA=g_pruebas
+YCLOUD_TEMPLATE_ALTA=gsea_alta_pago
+YCLOUD_PAY_BUTTON_TEMPLATES=gsea_alta_pago
 YCLOUD_TEMPLATE_RECORDATORIO=gsea_recordatorio_pago
 YCLOUD_TEMPLATE_DIA_PAGO=gsea_dia_pago
 YCLOUD_TEMPLATE_VENCIMIENTO=g_pruebas2

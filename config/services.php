@@ -57,6 +57,14 @@ return [
     'api_key' => env('BALAMCORE_API_KEY'),
     'timeout' => (int) env('BALAMCORE_TIMEOUT', 60),
     'workspace_id' => (int) env('BALAMCORE_WORKSPACE_ID', 0),
-],    
+],
+
+    /*
+    | Para consumidores externos del listado de folios G-SEA (docs/INTEGRACION_LISTADO_FOLIOS.md).
+    | En el servidor G-SEA las keys viven en integration_api_keys (php artisan gsea:api-key).
+    */
+    'gsea_listados' => [
+        'public_base_url' => env('GSEA_PUBLIC_API_URL', env('APP_URL').'/api'),
+    ],    
 
 ];

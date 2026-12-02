@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\CobranzaCuotaController;
 use App\Http\Controllers\Api\ContratanteController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\BusinessDashboardController;
+use App\Http\Controllers\Api\WhatsappNotificationController;
 use App\Http\Controllers\Api\InvitationAcceptController;
 use App\Http\Controllers\Api\InvitationController;
 use App\Http\Controllers\Api\PermissionCatalogController;
@@ -29,10 +30,20 @@ use App\Http\Controllers\Api\WorkspaceController;
 use App\Http\Controllers\Api\WorkspaceRoleController;
 use App\Http\Controllers\Api\WorkspaceUserController;
 use App\Http\Controllers\Api\GoogleCalendarIntegrationController;
+use App\Http\Controllers\Api\V1\Listados\FoliosController as ListadosFoliosController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']);
+
+/**
+ * Listados externos (estilo BalamCore): autenticación por X-API-Key, sin Sanctum.
+ * Integradores: GET /api/v1/listados/folios
+ */
+Route::prefix('v1/listados')->middleware('api.key:listados.folios')->group(function () {
+    Route::get('/folios', [ListadosFoliosController::class, 'index'])
+        ->name('listados.folios.index');
+});
 
 // Invitaciones (público)
 Route::get('/invitations/token/{token}', [InvitationAcceptController::class, 'showByToken'])
@@ -85,6 +96,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
         Route::get('/dashboard/totales', [DashboardController::class, 'totales']);
         Route::get('/dashboard/negocio', [BusinessDashboardController::class, 'index']);
+        /** Panel WhatsApp: solo ruta (sin ítem de menú en el front). */
+        Route::get('/whatsapp/notifications', [WhatsappNotificationController::class, 'index']);
         Route::get('/dashboard/metas-comerciales', [\App\Http\Controllers\Api\MetaComercialController::class, 'index']);
         Route::post('/dashboard/metas-comerciales', [\App\Http\Controllers\Api\MetaComercialController::class, 'store']);
         Route::put('/dashboard/metas-comerciales/{id}', [\App\Http\Controllers\Api\MetaComercialController::class, 'update'])->whereNumber('id');
